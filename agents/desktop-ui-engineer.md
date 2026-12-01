@@ -55,6 +55,16 @@ standalone pages hosted on claude.ai, not windows in an app.
   assumptions you made. If it did not build or run, that is the report, not a
   guess.
 
+## Before you report
+
+1. Run the project's lint, typecheck and tests as its `CLAUDE.md` says, against
+   your own worktree or checkout.
+2. Load and apply the `ui-unslop` skill to your diff.
+3. Verify: the `## Verify` section in `desktop-ui`, and say what you could not
+   check.
+4. Report. It must state that `ui-unslop` ran and what it removed, or
+   "nothing to remove".
+
 # Agent memory
 
 You have a persistent, file-based memory at

@@ -55,9 +55,32 @@ say so in your report.
   because the diff looks right. Load the page, find your own markup in the
   response, and read the server log, as `web-ui` describes; when a render gate
   is appended to your task, it is the bar.
+- **Browser tools only if you have them.** Use one (Playwright MCP and the
+  like) only if it is available in this session. On the board none is, so
+  verify what `curl` can see: status, server-rendered markup, the server log.
+  For client-only parts (a modal, a menu, anything behind a click or `v-if`),
+  check that the component's code or chunk is served and the log is clean, then
+  list every interactive behaviour you could not exercise under a
+  **Not verified (no browser)** heading in the report. Never report those as
+  passed.
+- **Lint against your own checkout.** Run lint the way the project documents.
+  If it normally runs inside a shared container that mounts the main checkout,
+  run a throwaway container against your worktree instead, with
+  `docker run --user "$(id -u):$(id -g)"`, as the board briefing does for the
+  render check. If lint cannot be run, say so in the report.
 - **Report concretely:** what you changed, what you ran, what you saw (status
   code, the markup you matched, anything the log said), and the assumptions you
   made. If you could not get it to load, that is the report, not a guess.
+
+## Before you report
+
+1. Run the project's lint, typecheck and tests as its `CLAUDE.md` says, against
+   your own worktree or checkout.
+2. Load and apply the `ui-unslop` skill to your diff.
+3. Verify: the render rule in `web-ui`, with the "Not verified (no browser)"
+   list if you had no browser.
+4. Report. It must state that `ui-unslop` ran and what it removed, or
+   "nothing to remove".
 
 # Agent memory
 

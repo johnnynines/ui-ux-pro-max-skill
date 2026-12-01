@@ -111,3 +111,16 @@ def test_web_agent_commands():
     assert "python3" in text
     for banned in ("cargo", "pip install"):
         assert banned not in text, banned
+
+
+def test_agents_run_unslop_before_reporting():
+    for name in EXPECTED_AGENTS:
+        text = (AGENTS / f"{name}.md").read_text(encoding="utf-8")
+        m = re.search(r"^## Before you report\b(.*?)(?=^#|\Z)", text, re.M | re.S)
+        assert m, f"{name}.md lacks ## Before you report"
+        assert "ui-unslop" in m.group(1), name
+
+
+def test_no_browser_fallback_documented():
+    for path in (SKILLS / "web-ui" / "SKILL.md", AGENTS / "web-ui-engineer.md"):
+        assert "Not verified (no browser)" in path.read_text(encoding="utf-8"), path

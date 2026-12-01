@@ -31,6 +31,10 @@ Vendor it into `components/ui/` in **your own checkout or worktree**, matching t
 
 A UI change is not done because it lints or the diff looks right. Load the page, find your own markup in the response, and read the server log. A 200 with Vue or Nitro warnings means part of the page is inert and is not done; a 500 is a failure however good the code looks. Report what you saw (status, the markup you matched, what the log said). If you could not get it to load, that is the report.
 
+Use a browser tool (Playwright MCP and the like) only if one is available in this session. When none is (always the case on the Shockwave board), verify what `curl` can see: status, server-rendered markup, the server log. UI that only exists after a click (`v-if`, dialogs, menus) is not in curl's HTML; for those parts check that the component's code or chunk is served and the log is clean. List each interactive behaviour you could not exercise under a **Not verified (no browser)** heading in the report, and never report those as passed.
+
+Run lint the way the project documents, against your own worktree. If it normally runs inside a shared container that mounts the main checkout, run a throwaway container against your worktree with `docker run --user "$(id -u):$(id -g)"`. If lint cannot be run, say so in the report.
+
 On the Shockwave board, the render gate appended to your card at launch is authoritative for how to start a server and what counts as proof. Follow it over anything here, and block the card rather than marking it done if the page was not rendered.
 
 ## Design and behavior
