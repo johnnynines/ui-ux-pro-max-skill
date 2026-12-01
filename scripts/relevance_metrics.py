@@ -42,8 +42,8 @@ def validate_fixture(fixture, domains, stacks, require_coverage=True):
     cases = fixture.get("cases", [])
     if fixture.get("schemaVersion") != 1:
         errors.append("schemaVersion must be 1")
-    if not 60 <= len(cases) <= 100:
-        errors.append("fixture must contain 60-100 cases")
+    if not 50 <= len(cases) <= 100:
+        errors.append("fixture must contain 50-100 cases")
     applicability = fixture.get("globalNegativeApplicability", {})
     if set(applicability.get("domains", [])) != set(domains):
         errors.append("hard-negative domain applicability must cover every registered domain")

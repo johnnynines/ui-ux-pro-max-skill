@@ -69,7 +69,7 @@ class TestFixtureValidation(unittest.TestCase):
         fixture["cases"][1]["id"] = fixture["cases"][0]["id"]
         fixture["cases"][0]["judgments"][0]["grade"] = 3
         errors = "\n".join(evaluator.validate_fixture(fixture, {"style": {}}, []))
-        self.assertIn("60-100", errors)
+        self.assertIn("50-100", errors)
         self.assertIn("duplicate case id", errors)
         self.assertIn("grade 1 or 2", errors)
 

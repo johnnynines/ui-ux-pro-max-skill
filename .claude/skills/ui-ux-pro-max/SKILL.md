@@ -1,11 +1,11 @@
 ---
 name: ui-ux-pro-max
-description: "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 23 stacks."
+description: "UI/UX design intelligence for web (Nuxt/Vue/Tailwind) and desktop (Tauri, PySide6). This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 6 stacks."
 ---
 
 # UI/UX Pro Max - Design Intelligence
 
-Searchable local UI/UX guidance: 80 searchable styles (51 active), 194 product palettes and exact reasoning profiles, 74 font pairings, 141 UX guidelines, 105 curated icons, 20 GSAP presets, 25 chart types, and 23 technology stacks.
+Searchable local UI/UX guidance: 80 searchable styles (51 active), 194 product palettes and exact reasoning profiles, 74 font pairings, 141 UX guidelines, 105 curated icons, 20 GSAP presets, 25 chart types, and 6 technology stacks.
 
 ## When to Apply
 
@@ -70,7 +70,7 @@ Extract from the user request:
 - **Product type**: SaaS, e-commerce, portfolio, dashboard, entertainment, tool, productivity, or hybrid
 - **Target audience & context**: age group, usage context (commute, leisure, work)
 - **Style keywords**: playful, vibrant, minimal, dark mode, content-first, immersive, etc.
-- **Stack**: detect from the project — check `package.json` deps (react/next/vue/svelte/nuxt/@angular), `pubspec.yaml` (Flutter), `*.xcodeproj`/`Package.swift` (SwiftUI), `composer.json` (Laravel), or React Native markers (`app.json` + `react-native` dep). If nothing is detectable and stack guidance matters, ask the user. **Never assume a stack** — a hardcoded default silently misroutes every recommendation.
+- **Stack**: detect from the project — check `package.json` deps (vue/nuxt/@nuxt/ui/tailwindcss/shadcn-vue) or a PySide6 import / `.qss` files. If nothing is detectable and stack guidance matters, ask the user. **Never assume a stack** — a hardcoded default silently misroutes every recommendation.
 
 ### Step 2: Generate Design System (REQUIRED for new pages/projects)
 
@@ -178,7 +178,7 @@ python scripts/search.py "<keyword>" --domain <domain> [-n <max_results>]
 | Icon recommendations | `icons` | `"decorative icon aria hidden" --domain icons` |
 | GSAP animation presets | `gsap` | `"scroll reveal stagger" --domain gsap` |
 | React/Next.js performance | `react` | `"rerender memo list" --domain react` |
-| App/native interface guidelines | `web` | `"accessibilityLabel touch safe-areas" --domain web` |
+| App interface guidelines | `web` | `"accessibilityLabel touch safe-areas" --domain web` |
 | RTL compatibility | `style`, `product` | `"dashboard" --domain style --rtl=full` |
 
 Domain is auto-detected from the query if `--domain` is omitted — but auto-detection can misroute overlapping terms (e.g. "font" matches both `typography` and `google-fonts`). If results look off-topic, pass `--domain` explicitly.
@@ -189,7 +189,7 @@ Domain is auto-detected from the query if `--domain` is omitted — but auto-det
 python scripts/search.py "<keyword>" --stack <stack>
 ```
 
-**Available stacks:** `react`, `nextjs`, `vue`, `svelte`, `astro`, `nuxtjs`, `nuxt-ui`, `angular`, `laravel`, `swiftui`, `react-native`, `flutter`, `jetpack-compose`, `html-tailwind`, `shadcn`, `threejs`, `javafx`, `wpf`, `winui`, `avalonia`, `uno`, `uwp`. Use the stack detected in Step 1.
+**Available stacks:** `html-tailwind`, `vue`, `nuxtjs`, `nuxt-ui`, `shadcn`, `pyside6-qss`. Use the stack detected in Step 1.
 
 ---
 
@@ -202,7 +202,7 @@ Do not fabricate output. Instead:
 
 ## Example Workflow
 
-**User request:** "Make an AI search homepage." (stack detected as Next.js from `package.json`)
+**User request:** "Make an AI search homepage." (stack detected as Nuxt from `package.json`)
 
 ```bash
 # Step 2: design system
@@ -212,7 +212,7 @@ python scripts/search.py "AI search tool modern minimal" --design-system -p "AI 
 python scripts/search.py "keyboard focus modal" --domain ux
 
 # Step 4: stack guidelines
-python scripts/search.py "suspense streaming bundle" --stack nextjs
+python scripts/search.py "lazy hydration bundle" --stack nuxtjs
 ```
 
 Then synthesize the design system + detailed searches and implement.

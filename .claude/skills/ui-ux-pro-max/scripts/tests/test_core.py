@@ -142,7 +142,7 @@ class TestSearchDomains(unittest.TestCase):
         failure = UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid")
         with patch("core._load_csv_snapshot", side_effect=failure):
             domain = search("palette", domain="color", max_results=1)
-            stack = search_stack("component", "react", max_results=1)
+            stack = search_stack("component", "vue", max_results=1)
         for result in (domain, stack):
             self.assertEqual(0, result["count"])
             self.assertEqual([], result["results"])
@@ -360,8 +360,8 @@ class TestDiagnosticsContracts(unittest.TestCase):
         self.assertIn("query_rewrites", diagnosed["diagnostics"])
 
     def test_diagnostics_opt_in_is_additive_for_stack_search(self):
-        baseline = search_stack("performance", "react", max_results=1)
-        diagnosed = search_stack("performance", "react", max_results=1, diagnostics=True)
+        baseline = search_stack("performance", "vue", max_results=1)
+        diagnosed = search_stack("performance", "vue", max_results=1, diagnostics=True)
         self.assertEqual(set(baseline.keys()), set(diagnosed.keys()) - {"diagnostics"})
         self.assertIn("diagnostics", diagnosed)
 

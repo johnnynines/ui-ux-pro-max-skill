@@ -3,7 +3,7 @@
 """
 Regression tests for the dropped --stack flag in --design-system mode (issue #484).
 
-`search.py "<query>" --design-system --stack nextjs` used to exit successfully
+`search.py "<query>" --design-system --stack vue` used to exit successfully
 without any indication that the stack was never applied, so a caller following
 SKILL.md's "never assume a stack" guidance could believe stack guidance was
 part of the generated design system. The combination must stay valid, but it
@@ -41,7 +41,7 @@ class TestStackFlagWithDesignSystem(unittest.TestCase):
         )
 
     def test_design_system_with_stack_succeeds_and_says_stack_is_ignored(self):
-        proc = self.run_search("platform engineer dashboard", "--design-system", "--stack", "nextjs")
+        proc = self.run_search("platform engineer dashboard", "--design-system", "--stack", "vue")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("--stack", proc.stderr)
         self.assertIn("ignored", proc.stderr.lower())
@@ -52,7 +52,7 @@ class TestStackFlagWithDesignSystem(unittest.TestCase):
         self.assertNotIn("ignored", proc.stderr.lower())
 
     def test_stack_search_alone_never_warns(self):
-        proc = self.run_search("dashboard table density", "--stack", "nextjs")
+        proc = self.run_search("dashboard table density", "--stack", "vue")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertNotIn("ignored", proc.stderr.lower())
 

@@ -67,6 +67,6 @@ def test_no_ui_sdk_dependency():
     for f in files:
         if f.startswith("docs/") or f == "ATTRIBUTION.md" or not (REPO / f).is_file():
             continue
-        if b"@ui-sdk/" in (REPO / f).read_bytes():
+        if b"@ui-" + b"sdk/" in (REPO / f).read_bytes():
             hits.append(f)
     assert not hits, hits
