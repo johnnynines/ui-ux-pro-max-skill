@@ -1,0 +1,72 @@
+"""Repo layout checks. Later tasks extend EXPECTED_SKILLS / EXPECTED_AGENTS."""
+import re
+import subprocess
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+SKILLS = REPO / ".claude" / "skills"
+AGENTS = REPO / "agents"
+
+EXPECTED_SKILLS: set[str] = {"ui-ux-pro-max"}
+EXPECTED_AGENTS: set[str] = set()
+
+
+def frontmatter(path: Path) -> dict[str, str]:
+    m = re.match(r"---\n(.*?)\n---", path.read_text(encoding="utf-8"), re.S)
+    assert m, f"no frontmatter in {path}"
+    fields, key = {}, None
+    for line in m.group(1).splitlines():
+        kv = re.match(r"([\w-]+):\s*(.*)", line)
+        if kv:
+            key = kv.group(1)
+            fields[key] = kv.group(2).strip().strip("\"'")
+        elif key and line.strip():  # folded/continued value
+            fields[key] += " " + line.strip()
+    return fields
+
+
+def test_skill_dirs_match_expected():
+    found = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
+    assert found == EXPECTED_SKILLS
+
+
+def test_skill_frontmatter():
+    for md in SKILLS.glob("*/SKILL.md"):
+        fm = frontmatter(md)
+        assert fm.get("name") == md.parent.name, md
+        assert 0 < len(fm.get("description", "")) <= 1024, md
+
+
+def test_skill_relative_links_resolve():
+    bad = []
+    for root in (SKILLS, AGENTS):
+        for md in root.rglob("*.md"):
+            for link in re.findall(r"\]\(([^)\s]+)\)", md.read_text(encoding="utf-8")):
+                if link.startswith(("http", "#", "mailto:")):
+                    continue
+                if not (md.parent / link.split("#")[0]).exists():
+                    bad.append(f"{md.relative_to(REPO)} -> {link}")
+    assert not bad, bad
+
+
+def test_agent_frontmatter():
+    stems = set()
+    for md in AGENTS.glob("*.md"):
+        fm = frontmatter(md)
+        assert fm.get("name") == md.stem, md
+        assert fm.get("model") == "sonnet", md
+        assert fm.get("memory") == "user", md
+        stems.add(md.stem)
+    assert stems == EXPECTED_AGENTS
+
+
+def test_no_ui_sdk_dependency():
+    files = subprocess.run(["git", "ls-files"], cwd=REPO, capture_output=True,
+                           text=True, check=True).stdout.splitlines()
+    hits = []
+    for f in files:
+        if f.startswith("docs/") or f == "ATTRIBUTION.md" or not (REPO / f).is_file():
+            continue
+        if b"@ui-sdk/" in (REPO / f).read_bytes():
+            hits.append(f)
+    assert not hits, hits

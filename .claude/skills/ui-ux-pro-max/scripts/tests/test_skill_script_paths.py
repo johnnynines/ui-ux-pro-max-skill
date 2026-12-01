@@ -1,7 +1,7 @@
 """Every script invocation in the shipped skill markdown resolves from the skill directory.
 
 Regression test for #474. The sub-skills ship in two copies (.claude/skills/<skill>/
-for the plugin, cli/assets/skills/<skill>/ for CLI installs) and land in layouts where
+for the plugin) and land in layouts where
 neither the project root nor ~/.claude/skills/ is a valid anchor: the plugin cache, a
 project's .claude/skills/, ~/.claude/skills/ (--global), or a manual copy. The one anchor
 that exists in all of them is the skill's own directory, so documented commands use
@@ -24,9 +24,9 @@ from pathlib import Path
 
 REPO = next(
     parent for parent in Path(__file__).resolve().parents
-    if (parent / "scripts" / "generate-catalog-summary.py").is_file()
+    if (parent / ".claude-plugin" / "plugin.json").is_file()
 )
-SKILL_TREES = ("cli/assets/skills", ".claude/skills")
+SKILL_TREES = (".claude/skills",)
 # The only file that may use the plugin-root form: hand-authored for the plugin install
 # and not shipped by the CLI (sync-assets.mjs mirrors data/ and scripts/, never SKILL.md).
 # (Built from segments: the path contract in check-asset-sync.yml scans this file too.)
@@ -72,9 +72,9 @@ class SkillScriptPathsTest(unittest.TestCase):
                 reason = f"no such file: {target}"
             if reason:
                 problems.append(f"{md.relative_to(REPO)}:{lineno}: {path} -- {reason}")
-        # Guard against a silently broken extractor: the two trees carry well over
-        # a hundred documented invocations between them.
-        self.assertGreater(seen, 100, f"extractor found only {seen} invocations")
+        # Guard against a silently broken extractor: the skill tree carries
+        # a dozen or more documented invocations.
+        self.assertGreater(seen, 10, f"extractor found only {seen} invocations")
         self.assertEqual(problems, [], "\n" + "\n".join(problems))
 
 
