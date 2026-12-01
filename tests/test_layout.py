@@ -8,7 +8,7 @@ SKILLS = REPO / ".claude" / "skills"
 AGENTS = REPO / "agents"
 
 EXPECTED_SKILLS: set[str] = {"ui-ux-pro-max", "gpui-kit", "gpui-kit-design-guides", "ui-behavior",
-                         "ui-unslop", "web-ui"}
+                         "ui-unslop", "web-ui", "desktop-ui"}
 EXPECTED_AGENTS: set[str] = set()
 
 
@@ -95,3 +95,12 @@ def test_web_ui_rules():
     for needle in ("second component library", "docker exec", "nuxt-dev", "render gate",
                    "relative to this skill's base directory"):
         assert needle in text, needle
+
+
+def test_desktop_ui_sections():
+    refs = SKILLS / "desktop-ui" / "references"
+    for name in ("tauri", "gpui-kit", "pyside6"):
+        text = (refs / f"{name}.md").read_text(encoding="utf-8")
+        m = re.search(r"^## Verify\b(.*?)(?=^## |\Z)", text, re.M | re.S)
+        assert m, f"{name}.md lacks ## Verify"
+        assert re.search(r"^```", m.group(1), re.M), f"{name}.md Verify has no fenced command"
