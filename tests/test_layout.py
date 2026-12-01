@@ -7,7 +7,7 @@ REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / ".claude" / "skills"
 AGENTS = REPO / "agents"
 
-EXPECTED_SKILLS: set[str] = {"ui-ux-pro-max"}
+EXPECTED_SKILLS: set[str] = {"ui-ux-pro-max", "gpui-kit", "gpui-kit-design-guides"}
 EXPECTED_AGENTS: set[str] = set()
 
 
@@ -37,12 +37,16 @@ def test_skill_frontmatter():
         assert 0 < len(fm.get("description", "")) <= 1024, md
 
 
+# Vendored GPUI Kit design guide links to its docs site routes, not files.
+DOC_SITE_LINKS = {"./action", "./keybinding"}
+
+
 def test_skill_relative_links_resolve():
     bad = []
     for root in (SKILLS, AGENTS):
         for md in root.rglob("*.md"):
             for link in re.findall(r"\]\(([^)\s]+)\)", md.read_text(encoding="utf-8")):
-                if link.startswith(("http", "#", "mailto:")):
+                if link.startswith(("http", "#", "mailto:")) or link in DOC_SITE_LINKS:
                     continue
                 if not (md.parent / link.split("#")[0]).exists():
                     bad.append(f"{md.relative_to(REPO)} -> {link}")
