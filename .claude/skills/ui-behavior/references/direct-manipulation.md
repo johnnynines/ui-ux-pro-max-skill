@@ -55,14 +55,14 @@ Moving and resizing objects, splitters and resizable sidebars, swipe actions, dr
 
 ## Nuxt UI / Reka UI
 
-- `USplitter` (Reka `Splitter`: arrows, Home/End, Enter collapse/restore, RTL; `keyboardResizeBy`). `UDashboardPanel` has a `resizable` option.
+- `USplitter` (Reka Splitter parts `SplitterGroup`, `SplitterPanel`, `SplitterResizeHandle`: arrows, Home/End, Enter collapse/restore, RTL; the arrow step is the `SplitterGroup` prop `keyboardResizeBy`). `UDashboardPanel` has a `resizable` option.
 - `USlider` (Reka `Slider`). Reka `SliderArea` is a 2-D picker: arrows, Shift for larger steps, Home/End for x, PageUp/PageDown for y; its y grows downward unless `invertedY`.
 - `UDrawer` and `UToast` handle swipe to dismiss (`UDrawer`: `dismissible`, `handle-only`).
 - Free move/resize of boxes, swipe row actions, hold to confirm, repeat buttons and timeline ranges are not provided: build them from these rules.
 
 ## shadcn-vue
 
-- `Resizable` (Reka `Splitter`, documented with keyboard support), `Slider`, `Drawer` (`swipe-direction`). The rest as above.
+- `Resizable` (Reka `SplitterGroup` / `SplitterPanel` / `SplitterResizeHandle`, documented with keyboard support), `Slider`, `Drawer` (`swipe-direction`). The rest as above.
 
 ## GPUI Kit
 

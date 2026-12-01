@@ -43,13 +43,14 @@ In RTL, Right and Left swap.
 ## Test
 
 - Each key from a closed branch, an open branch, a leaf, a child and a top-level item; once in RTL.
+- `*` and typeahead, if the tree offers them: with Reka `Tree` / `UTree` these are your code, so test them as your own.
 - `aria-level` / `aria-posinset` / `aria-setsize` on a nested item; no `aria-expanded` on leaves.
 - Collapse a branch while a descendant has focus: focus moves to the branch.
 - Checkbox tree: check a branch, uncheck one child (branch is mixed), locked child stays unchanged.
 
 ## Nuxt UI / Reka UI
 
-- `UTree` wraps Reka `Tree`, which implements the keyboard table above (Home/End also on PageUp/PageDown), supports RTL, `multiple`, and a `TreeVirtualizer` (`virtualize` in Nuxt UI).
+- `UTree` wraps Reka `Tree`, which implements the keyboard table above except `*` and typeahead (its docs list neither; add them if you need them). Home/End also respond to PageUp/PageDown. It supports RTL, `multiple`, and a `TreeVirtualizer` (`virtualize` in Nuxt UI).
 - Checkbox trees: `propagate-select` (and `bubble-select` in Nuxt UI); Reka exposes `isIndeterminate` per item for the mixed checkbox. Locked nodes are yours.
 - `nested: false` renders a flat list with indentation (used for virtualization and drag and drop).
 

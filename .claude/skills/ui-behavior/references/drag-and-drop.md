@@ -15,7 +15,7 @@ Every drag needs a keyboard path. A menu action ("Move to top", "Move to Done") 
 | Left / Right | Horizontal list or grid: one place, **swapped in RTL** | Outdent / indent | Previous / next list |
 | Home / End | To either end | - | - |
 | Escape | Cancel: restore the original order | Same | Same |
-| Tab | Cancel and continue through the page | Same | Same |
+| Tab | Cancel and continue through the page (a convention from the source library, not a WAI-ARIA rule) | Same | Same |
 
 - Before pickup, arrows move focus as usual; after pickup they move the item.
 - Tree: moving a parent moves its subtree; depth is limited by the rows around the insertion point and by any maximum depth; a move never changes a neighbour's parent.

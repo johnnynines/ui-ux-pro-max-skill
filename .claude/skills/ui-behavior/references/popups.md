@@ -30,7 +30,7 @@ A role alone adds no behaviour: an alert dialog needs the alert-dialog pattern, 
 
 ## Focus
 
-- On open, move focus into the popup: its first sensible control, or a named initial target. In a destructive confirmation, focus the safe action.
+- On open, move focus into the popup: its first sensible control, or a named initial target. In a destructive confirmation it may be advisable to focus the least destructive action (the WAI-ARIA dialog pattern suggests this, it does not require it).
 - On close by Escape or a Close/Done button, return focus to the trigger. If the trigger is gone, go to the next logical target, never `body`.
 - An outside press closes a non-modal popup but leaves focus where the press put it.
 - A modal popup makes the rest of the page inert. An untitled modal dialog takes its trigger's name.
