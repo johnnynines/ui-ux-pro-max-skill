@@ -7,7 +7,8 @@ REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / ".claude" / "skills"
 AGENTS = REPO / "agents"
 
-EXPECTED_SKILLS: set[str] = {"ui-ux-pro-max", "gpui-kit", "gpui-kit-design-guides", "ui-behavior"}
+EXPECTED_SKILLS: set[str] = {"ui-ux-pro-max", "gpui-kit", "gpui-kit-design-guides", "ui-behavior",
+                         "ui-unslop", "web-ui"}
 EXPECTED_AGENTS: set[str] = set()
 
 
@@ -87,3 +88,9 @@ def test_ui_behavior_references():
         text = (refs / f"{name}.md").read_text(encoding="utf-8")
         for heading in ("## Keyboard", "## Focus", "## ARIA", "## Test"):
             assert re.search(rf"^{heading}\b", text, re.M), f"{name}.md lacks {heading}"
+
+
+def test_web_ui_rules():
+    text = (SKILLS / "web-ui" / "SKILL.md").read_text(encoding="utf-8")
+    for needle in ("follow", "second component library", "nuxt-dev", "render gate"):
+        assert needle in text, needle
