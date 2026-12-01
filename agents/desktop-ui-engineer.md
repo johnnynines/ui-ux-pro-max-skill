@@ -57,9 +57,10 @@ standalone pages hosted on claude.ai, not windows in an app.
 
 ## Before you report
 
-1. Run the project's lint, typecheck and tests as its `CLAUDE.md` says, against
-   your own worktree or checkout.
-2. Load and apply the `ui-unslop` skill to your diff.
+1. Load and apply the `ui-unslop` skill to your diff.
+2. Run the project's lint, typecheck and tests as its `CLAUDE.md` says, against
+   your own worktree or checkout, so they check unslop's edits. Name anything
+   you could not run, and why, in the report.
 3. Verify: the `## Verify` section in `desktop-ui`, and say what you could not
    check.
 4. Report. It must state that `ui-unslop` ran and what it removed, or

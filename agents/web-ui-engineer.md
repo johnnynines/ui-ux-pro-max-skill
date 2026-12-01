@@ -63,20 +63,21 @@ say so in your report.
   list every interactive behaviour you could not exercise under a
   **Not verified (no browser)** heading in the report. Never report those as
   passed.
-- **Lint against your own checkout.** Run lint the way the project documents.
+- **Lint, typecheck and tests against your own checkout.** Run them the way the project documents.
   If it normally runs inside a shared container that mounts the main checkout,
   run a throwaway container against your worktree instead, with
   `docker run --user "$(id -u):$(id -g)"`, as the board briefing does for the
-  render check. If lint cannot be run, say so in the report.
+  render check. If any of them cannot be run, name it in the report with why.
 - **Report concretely:** what you changed, what you ran, what you saw (status
   code, the markup you matched, anything the log said), and the assumptions you
   made. If you could not get it to load, that is the report, not a guess.
 
 ## Before you report
 
-1. Run the project's lint, typecheck and tests as its `CLAUDE.md` says, against
-   your own worktree or checkout.
-2. Load and apply the `ui-unslop` skill to your diff.
+1. Load and apply the `ui-unslop` skill to your diff.
+2. Run the project's lint, typecheck and tests as its `CLAUDE.md` says, against
+   your own worktree or checkout, so they check unslop's edits. Name anything
+   you could not run, and why, in the report.
 3. Verify: the render rule in `web-ui`, with the "Not verified (no browser)"
    list if you had no browser.
 4. Report. It must state that `ui-unslop` ran and what it removed, or

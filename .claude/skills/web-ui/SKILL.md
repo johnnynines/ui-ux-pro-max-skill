@@ -33,7 +33,7 @@ A UI change is not done because it lints or the diff looks right. Load the page,
 
 Use a browser tool (Playwright MCP and the like) only if one is available in this session. When none is (always the case on the Shockwave board), verify what `curl` can see: status, server-rendered markup, the server log. UI that only exists after a click (`v-if`, dialogs, menus) is not in curl's HTML; for those parts check that the component's code or chunk is served and the log is clean. List each interactive behaviour you could not exercise under a **Not verified (no browser)** heading in the report, and never report those as passed.
 
-Run lint the way the project documents, against your own worktree. If it normally runs inside a shared container that mounts the main checkout, run a throwaway container against your worktree with `docker run --user "$(id -u):$(id -g)"`. If lint cannot be run, say so in the report.
+Run lint, typecheck and tests the way the project documents, against your own worktree. If it normally runs inside a shared container that mounts the main checkout, run a throwaway container against your worktree with `docker run --user "$(id -u):$(id -g)"`. If any of them cannot be run, name it in the report with why.
 
 On the Shockwave board, the render gate appended to your card at launch is authoritative for how to start a server and what counts as proof. Follow it over anything here, and block the card rather than marking it done if the page was not rendered.
 
