@@ -113,11 +113,11 @@ On this headless host there is no window to open. Prove the UI renders in the de
 
 ```bash
 npm run dev -- --port 3000 & DEV_PID=$!   # the Nuxt/Vite dev server Tauri would load
-curl -s http://localhost:3000/ | grep -c __nuxt   # then load it in the Playwright browser
+curl -s http://localhost:3000/ | grep -c __nuxt   # then load it in a browser tool
 kill $DEV_PID                              # stop it when done; check nothing still holds the port (ss -ltnp | grep 3000)
 ```
 
-- `ssr: false` means curl sees only the shell; load the page in a browser (Playwright) to see your markup, use the keyboard path, and read the console. `invoke` has no backend outside Tauri, so mock the composables that wrap it for this check (or guard them; check the Tauri docs for the current way to detect the Tauri runtime) and say which.
+- `ssr: false` means curl sees only the shell; load the page in a browser tool if one is available (otherwise list it under Not verified (no browser)) to see your markup, use the keyboard path, and read the console. `invoke` has no backend outside Tauri, so mock the composables that wrap it for this check (or guard them; check the Tauri docs for the current way to detect the Tauri runtime) and say which.
 - Follow the render rule in [`web-ui`](../../web-ui/SKILL.md): status, markup you matched, what the console and server log said.
 
 ```bash

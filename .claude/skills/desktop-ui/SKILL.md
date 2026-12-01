@@ -44,7 +44,7 @@ The source of these rules is the GPUI Kit Design Guides in [`gpui-kit-design-gui
   - See [`ui-ux-pro-max`](../ui-ux-pro-max/SKILL.md).
 - Interactive widgets (lists, trees, grids, popups, drag and drop): [`ui-behavior`](../ui-behavior/SKILL.md) for keys, focus and tests. Its ARIA parts apply to Tauri; in GPUI and Qt use the toolkit's accessibility roles and names instead.
 - When the agent also has `frontend-design:frontend-design`, load it before a new visual surface.
-- Run [`ui-unslop`](../ui-unslop/SKILL.md) last.
+- Run [`ui-unslop`](../ui-unslop/SKILL.md) after your last code edit, before lint/tests and the report.
 
 ## Done means
 

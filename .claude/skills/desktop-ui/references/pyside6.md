@@ -34,3 +34,5 @@ QT_QPA_PLATFORM=offscreen uv run --with pyside6 --with pytest-qt pytest -q
 ```
 
 (Outside a uv project add `--no-project`.) Write pytest-qt tests that drive the real widgets: `qtbot.addWidget(win)`, `win.show()`, `qtbot.waitExposed(win)`, `qtbot.keyClick`/`qtbot.mouseClick`, then assert on state; trigger shortcuts and menu actions, check focus moves where the task needs it. Save a screenshot for review with `assert win.grab().save(str(tmp_path / "main.png"))` and look at it (the Read tool shows PNGs). The offscreen platform renders with Qt's own font and style, not the desktop's: it proves layout and behaviour, not native look, so say that in the report.
+
+- Where ui-ux-pro-max pyside6-qss data advises card lists over dense tables, the desktop density rules win.

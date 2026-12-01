@@ -50,13 +50,13 @@ In RTL, Right and Left swap.
 
 ## Nuxt UI / Reka UI
 
-- `UTree` wraps Reka `Tree`, which implements the keyboard table above except `*` and typeahead (its docs list neither; add them if you need them). Home/End also respond to PageUp/PageDown. It supports RTL, `multiple`, and a `TreeVirtualizer` (`virtualize` in Nuxt UI).
+- `UTree` wraps Reka `Tree`, which implements the keyboard table above except `*` and typeahead (its docs list neither; add them if you need them). PageUp/PageDown also act as Home/End. It supports RTL, `multiple`, and a `TreeVirtualizer` (`virtualize` in Nuxt UI).
 - Checkbox trees: `propagate-select` (and `bubble-select` in Nuxt UI); Reka exposes `isIndeterminate` per item for the mixed checkbox. Locked nodes are yours.
 - `nested: false` renders a flat list with indentation (used for virtualization and drag and drop).
 
 ## shadcn-vue
 
-- No tree component. Use Reka `Tree` directly (shadcn-vue is built on Reka UI) and style it like the rest of the kit.
+- No tree component. Use the Reka `Tree` part directly, imported from `reka-ui` or `radix-vue` (see top of this skill; shadcn-vue is built on it) and style it like the rest of the kit.
 
 ## GPUI Kit
 

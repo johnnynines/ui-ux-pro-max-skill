@@ -1,13 +1,13 @@
 # ui-kit
 
-Personal fork of [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), turned into the home of skills for two UI agents (web and desktop). Upstream release tooling, the npm CLI, the gallery and the non-core skills were removed. Credit and licence details: see `ATTRIBUTION.md` (added with the attribution task) and `LICENSE`.
+Personal fork of [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), turned into the home of skills for two UI agents (web and desktop). Upstream release tooling, the npm CLI, the gallery and the non-core skills were removed. Credit and licence details: see `ATTRIBUTION.md` and `LICENSE`.
 
 ## Layout
 
 ```
 .claude/skills/ui-ux-pro-max/   single source: SKILL.md, data/, scripts/, references/
-.claude/skills/<other>/         further skills, added over time
-agents/                         agent definitions (added over time)
+.claude/skills/<other>/         further skills
+agents/                         agent definitions
 .claude-plugin/plugin.json      plugin manifest
 scripts/                        repo-level tools (validate-csv.py, evaluate-relevance.py)
 tests/                          repo layout tests

@@ -21,6 +21,8 @@ CLAUDE_HOME=/tmp/claude-test ./install.sh
 
 `~/.claude/agents` is its own git repo: commit the two new agent symlinks there by path.
 
+The links follow whatever branch the fork checkout has; keep it on main. `install.sh` never removes links for skills deleted later; remove those by hand.
+
 To uninstall, delete the symlinks.
 
 Test: `bash tests/test_install.sh`.

@@ -46,7 +46,7 @@ On the Shockwave board, the render gate appended to your card at launch is autho
   - See [`ui-ux-pro-max`](../ui-ux-pro-max/SKILL.md).
 - Interactive widgets (lists, comboboxes, popups, trees, grids, drag and drop, motion): follow [`ui-behavior`](../ui-behavior/SKILL.md) for keys, focus, ARIA and tests, especially when the library does not already cover the widget.
 - When the agent also has `frontend-design:frontend-design`, load it before a new visual surface.
-- Run [`ui-unslop`](../ui-unslop/SKILL.md) last.
+- Run [`ui-unslop`](../ui-unslop/SKILL.md) after your last code edit, before lint/tests and the report.
 
 ## Code style
 

@@ -17,6 +17,8 @@ How an interactive widget must behave: which keys do what, where focus goes and 
 
 Stacks: **Nuxt UI 4** is built on **Reka UI**, so a Nuxt UI component has the keyboard contract of the Reka part it wraps, and Reka UI is already installed for anything Nuxt UI lacks. **shadcn-vue** copies Reka-based components into your repo. Tauri apps use the same web stack. **GPUI Kit**: see the vendored `gpui-kit` and `gpui-kit-design-guides` skills. **PySide6** (Qt widgets): ARIA maps to `QAccessible` roles and states plus `accessibleName` / `accessibleDescription`.
 
+Older shadcn-vue projects (e.g. nuxt-app) use `radix-vue`, Reka UI's predecessor with the same part names: import from whichever the project has installed (check `package.json`), never add the other.
+
 ## Pattern index
 
 | File | Load when |

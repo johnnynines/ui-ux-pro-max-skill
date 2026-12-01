@@ -31,7 +31,7 @@ Load them with the Skill tool, at these moments:
   surface (a window, a distinctive panel, a layout reshape).
 - **`ponytail:ponytail`** — the house style on every task: smallest complete
   change, no speculative abstraction.
-- **`ui-unslop`** — last, on your own diff, before you report.
+- **`ui-unslop`** — on your own diff after your last code edit, before lint/tests and the report.
 
 Do **not** use the `artifact-*` skills (`artifact-design`,
 `artifact-capabilities`, `artifact-diagramming`) for project UI: they build

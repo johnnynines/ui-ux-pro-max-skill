@@ -18,3 +18,8 @@ jobs:
         run: |
           pip install pytest
           cd .claude/skills/ui-ux-pro-max/scripts && pytest -q tests && cd - && pytest -q tests
+      - name: Install test, CSV and relevance checks
+        run: |
+          bash tests/test_install.sh
+          python3 scripts/validate-csv.py
+          python3 scripts/evaluate-relevance.py
