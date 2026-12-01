@@ -124,4 +124,4 @@ kill $DEV_PID                              # stop it when done; check nothing st
 cd src-tauri && cargo check
 ```
 
-`cargo check` needs Tauri's Linux system packages (`libwebkit2gtk-4.1-dev`, `build-essential`, `libxdo-dev`, `libssl-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`). As of 2026-12-01 they are not installed on Shockwave and installing them needs Johnny; if `cargo check` fails on a missing `pkg-config` library, report that rather than claiming the Rust side compiles. Native menus, dialogs, tray and window chrome cannot be checked headless: mark them untested.
+`cargo check` needs Tauri's Linux system packages (`libwebkit2gtk-4.1-dev`, `build-essential`, `libxdo-dev`, `libssl-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`); they are installed on Shockwave (2026-12-01). If `cargo check` still fails on a missing `pkg-config` library, report that rather than claiming the Rust side compiles. Native menus, dialogs, tray and window chrome cannot be checked headless: mark them untested.

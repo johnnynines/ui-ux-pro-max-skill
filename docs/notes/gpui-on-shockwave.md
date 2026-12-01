@@ -1,53 +1,17 @@
 # GPUI Kit on Shockwave
 
-## Status
+## Status (2026-12-01)
 
-Toolchain installed; build blocked on system packages, pending Johnny (they need sudo). GPUI UI verification is not available on this host until they are installed.
+GPUI Kit builds, tests and renders on this host.
 
-- Rust 1.100.1 (rustup, user-level in `~/.cargo`, approved by Johnny).
-- `cargo test -p gpui-kit-recipes` in a GPUI Kit clone at 4dfa9ed fails while building, before any test runs (re-run 2026-12-01):
+- Rust 1.100.1 (rustup, user-level in `~/.cargo`).
+- System packages installed by Johnny: `clang libfontconfig-dev libwayland-dev libxkbcommon-x11-dev libx11-xcb-dev libssl-dev libasound2-dev libwebkit2gtk-4.1-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev` (the last four are Tauri's). Already present: `gcc g++ build-essential pkg-config libzstd-dev libvulkan1 mesa-vulkan-drivers`. Not installed: `vulkan-validationlayers` (GPU debugging only).
+- GPUI Kit clone at 4dfa9ed:
+  - `cargo test -p gpui-kit-recipes`: 6 passed (lib, controlled_value, gpui_test_contract, settings), build 35s.
+  - `cargo test -p gpui-kit --features test-support,component,assets --test rendering`: `rendering: 17 passed (real offscreen renderer)` — Mesa's Vulkan driver, no display. Covers focus lines, hover colours, menu/list/table keyboard highlight, light and dark themes.
 
-```
-error: failed to run custom build command for `yeslogic-fontconfig-sys v6.0.1`
-...
-  Package fontconfig was not found in the pkg-config search path.
-  ...
-The system library `fontconfig` required by crate `yeslogic-fontconfig-sys` was not found.
-The file `fontconfig.pc` needs to be installed and the PKG_CONFIG_PATH environment variable must contain its parent directory.
-```
+## What this means for verification
 
-- `cargo check` is blocked the same way: the `-sys` crates' build scripts run during check too.
-
-## System packages needed
-
-From GPUI Kit's `script/install-linux.sh` (Debian/apt):
-
-```
-gcc g++ clang libfontconfig-dev libwayland-dev libwebkit2gtk-4.1-dev libxkbcommon-x11-dev libx11-xcb-dev libssl-dev libzstd-dev libasound2-dev vulkan-validationlayers libvulkan1
-```
-
-Not installed; installing them is Johnny's call. `libwebkit2gtk-4.1-dev` is also Tauri v2's main Linux requirement (Tauri's Debian list adds `build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev`).
-
-`mesa-vulkan-drivers` is installed. GPUI Kit's CI uses it as the offscreen renderer for its `--test rendering` UI tests on Linux.
-
-## Host facts
-
-- Debian 13 (trixie), kernel 6.12.118, x86_64
-- Headless (no display session)
-- `/dev/dri/card0` and `/dev/dri/renderD128` present
-- `vulkaninfo` not installed
-
-## Commands to run once the packages are installed
-
-From a GPUI Kit clone (commit 4dfa9ed), taken from the acceptance table in `examples/ai_recipes/README.md`:
-
-```
-cargo test -p gpui-kit-recipes     # consumer crate compiles against gpui-kit alone, passes interaction tests
-script/check-ai rust               # component conventions, no default features
-```
-
-In an app: `cargo test`. Record which commands passed, or the exact failure text.
-
-## Until then
-
-GPUI work cannot be compiled or tested here. Report that plainly and mark UI interaction, focus, layout and accessibility checks as untested rather than passed.
+- Interaction tests (GPUI test window) and real offscreen rendering both work headless here.
+- Not checkable here: native window chrome and OS-level accessibility (screen readers).
+- Tauri's packages are installed too, so `cargo check` in `src-tauri` should work; not yet run, as there is no Tauri project on this host.
