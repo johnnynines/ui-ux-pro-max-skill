@@ -981,8 +981,7 @@ def format_markdown(design_system: dict) -> str:
 
 
 # ============ DESIGN TOKENS (DTCG / CSS) ============
-# Token names follow SEMANTIC_COLOR_ENTRIES CSS variables so --tokens css
-# and cli/assets/skills/design-system/scripts/generate-tokens.cjs agree:
+# Token names follow SEMANTIC_COLOR_ENTRIES CSS variables:
 # semantic.color.primary -> --color-primary.
 TOKEN_SCHEMA = "https://design-tokens.org/schema.json"
 _HEX6 = re.compile(r"^#[0-9A-Fa-f]{6}$")

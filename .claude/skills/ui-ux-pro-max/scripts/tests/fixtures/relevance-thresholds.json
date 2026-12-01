@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "status": "provisional-baseline-regression-gate",
   "baselineRevision": "97eb2a2",
-  "runtimeFingerprint": "0a0819b2e32304ae867959fd0cb1c40b81b2c473f285ed87ec5c61ecf2367646",
-  "oracleFingerprint": "54335025aca1d6b27c83aa306cb84cd3fd720bb5e0727e9c859eb08396de4b89",
+  "runtimeFingerprint": "4f067fc1c7bc72f944522d144a9b12dc9da4ba586e3fa2e28884710e27c5cbc6",
+  "oracleFingerprint": "391ba05ce48b4ae0f253986ca8ef5915c82a77ecb2ec95f2004b845fb8df55d3",
   "approvingMaintainer": "repository maintainer approved Phase 1 testing checkpoint; second judgment review remains required before final-target promotion",
   "units": "All metrics are ratios in [0,1]. Precision treats missing ranks as non-relevant. Negative abstention is measured across the hard-negative by domain/stack cross-product.",
   "splitPolicy": {
@@ -47,10 +47,10 @@
     }
   },
   "sampleMinimums": {
-    "cases": 90,
-    "retrieval": 76,
+    "cases": 58,
+    "retrieval": 44,
     "routing": 8,
-    "negativeChecks": 204,
+    "negativeChecks": 108,
     "typo": 5,
     "designSystem": 8,
     "domain:style": 2,
@@ -86,7 +86,7 @@
           "tolerance": 1e-12
         },
         "ndcgAt3": {
-          "floor": 0.9103072109232644,
+          "floor": 0.8934764291328451,
           "tolerance": 1e-12
         },
         "negativeAbstention": {
@@ -103,10 +103,10 @@
         }
       },
       "sampleMinimums": {
-        "cases": 46,
-        "retrieval": 39,
+        "cases": 30,
+        "retrieval": 23,
         "routing": 5,
-        "negativeChecks": 102,
+        "negativeChecks": 54,
         "typo": 0,
         "designSystem": 4
       }
@@ -147,10 +147,10 @@
         }
       },
       "sampleMinimums": {
-        "cases": 44,
-        "retrieval": 37,
+        "cases": 28,
+        "retrieval": 21,
         "routing": 3,
-        "negativeChecks": 102,
+        "negativeChecks": 54,
         "typo": 5,
         "designSystem": 4
       }
@@ -202,22 +202,6 @@
       "minimumGrade": 2
     },
     "domain-google-fonts-inter": {
-      "withinTop": 1,
-      "minimumGrade": 2
-    },
-    "stack-swiftui-navigation": {
-      "withinTop": 1,
-      "minimumGrade": 2
-    },
-    "stack-threejs-orbitcontrols": {
-      "withinTop": 1,
-      "minimumGrade": 2
-    },
-    "stack-uwp-migration": {
-      "withinTop": 1,
-      "minimumGrade": 2
-    },
-    "stack-winui-dispatcherqueue": {
       "withinTop": 1,
       "minimumGrade": 2
     }

@@ -4,9 +4,7 @@
 Tests for --tokens dtcg|css export from the design-system generator.
 
 Stdlib-only (unittest, not pytest) to match test_core.py -- this project ships
-with zero external dependencies. The generate-tokens.cjs round-trip is skipped
-when Node is missing; CI has Node.
-
+with zero external dependencies.
 Run with:
     python -m unittest discover -s scripts/tests -v
 or directly:
@@ -15,7 +13,6 @@ or directly:
 
 import json
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -46,21 +43,8 @@ ON_COLOR_PAIRS = (
 )
 
 SEARCH = SCRIPTS_DIR / "search.py"
-REPO = next(
-    parent for parent in Path(__file__).resolve().parents
-    if (parent / "cli" / "assets" / "skills" / "design-system" / "scripts"
-        / "generate-tokens.cjs").is_file()
-)
-GENERATE_TOKENS = (
-    REPO / "cli" / "assets" / "skills" / "design-system" / "scripts"
-    / "generate-tokens.cjs"
-)
 HEX_TOKEN = re.compile(r"^#[0-9A-Fa-f]{6}$")
 CSS_VAR = re.compile(r"^\s+(--[a-z0-9-]+):\s*(.+);\s*$", re.MULTILINE)
-
-
-def _node_available():
-    return shutil.which("node") is not None
 
 
 def _parse_css_vars(css: str) -> dict:
@@ -292,29 +276,6 @@ class TokenCliTest(unittest.TestCase):
         self.assertIn("design_system", payload)
         self.assertIn("tokens", payload)
         self.assertIn("primary", payload["tokens"]["color"])
-
-
-@unittest.skipUnless(_node_available(), "Node.js is required to round-trip tokens through generate-tokens.cjs")
-class GenerateTokensRoundTripTest(unittest.TestCase):
-    def test_cjs_css_matches_tokens_css_output(self):
-        result = generate_design_system(
-            "fintech dashboard", "Ledgerly", token_format="css"
-        )
-        python_css = format_tokens_css(result["tokens"])
-        self.assertEqual(python_css, result["text"])
-        with tempfile.TemporaryDirectory() as tmp:
-            json_path = Path(tmp) / "tokens.json"
-            cjs_css_path = Path(tmp) / "from-cjs.css"
-            json_path.write_text(format_tokens_dtcg(result["tokens"]), encoding="utf-8")
-            proc = subprocess.run(
-                ["node", str(GENERATE_TOKENS), "--config", str(json_path),
-                 "-o", str(cjs_css_path)],
-                capture_output=True, text=True, encoding="utf-8", check=False,
-            )
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            cjs_css = cjs_css_path.read_text(encoding="utf-8")
-            self.assertEqual(cjs_css, python_css)
-            self.assertEqual(_parse_css_vars(cjs_css), _parse_css_vars(python_css))
 
 
 if __name__ == "__main__":

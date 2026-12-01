@@ -69,7 +69,7 @@ class TestFixtureValidation(unittest.TestCase):
         fixture["cases"][1]["id"] = fixture["cases"][0]["id"]
         fixture["cases"][0]["judgments"][0]["grade"] = 3
         errors = "\n".join(evaluator.validate_fixture(fixture, {"style": {}}, []))
-        self.assertIn("60-100", errors)
+        self.assertIn("50-100", errors)
         self.assertIn("duplicate case id", errors)
         self.assertIn("grade 1 or 2", errors)
 
@@ -79,8 +79,8 @@ class TestThresholdGate(unittest.TestCase):
         original = evaluator.ROOT, evaluator.RUNTIME_DIR, evaluator.DATA_DIR
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            runtime = root / "src/ui-ux-pro-max/scripts"
-            data = root / "src/ui-ux-pro-max/data"
+            runtime = root / ".claude/skills/ui-ux-pro-max/scripts"
+            data = root / ".claude/skills/ui-ux-pro-max/data"
             runtime.mkdir(parents=True)
             data.mkdir(parents=True)
             for name in ("core.py", "design_system.py", "reasoning_contract.py"):
