@@ -38,7 +38,7 @@ def test_skill_frontmatter():
 
 
 # Vendored GPUI Kit design guide links to its docs site routes, not files.
-DOC_SITE_LINKS = {"./action", "./keybinding"}
+DOC_SITE_LINKS = {"./action", "./keybinding", "./style"}
 
 
 def test_skill_relative_links_resolve():
