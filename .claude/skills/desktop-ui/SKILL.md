@@ -48,7 +48,7 @@ The source of these rules is the GPUI Kit Design Guides in [`gpui-kit-design-gui
 
 ## Done means
 
-You ran the reference's `## Verify` commands and saw them pass, and you checked the keyboard path for what you built. Report what you ran and what you saw. If verification is not possible on this host, say so and mark interaction, focus, layout and accessibility as untested rather than passed.
+You ran every command in the reference's `## Verify` section that can run on this host and saw it pass, and you checked the keyboard path for what you built. Report what you ran and what you saw. Where the Verify section says a check is blocked on this host (GPUI builds, Tauri's `cargo check` until the system packages are installed), do not count it as passed: say it was not run and why, and mark interaction, focus, layout and accessibility as untested.
 
 ## Unattended
 

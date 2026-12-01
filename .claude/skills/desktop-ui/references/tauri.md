@@ -7,7 +7,7 @@ The webview UI is a web app: follow [`web-ui`](../../web-ui/SKILL.md) for stack,
 - Apply the desktop rules in [the skill](../SKILL.md): compact density, a native menu bar with shortcuts, no hover-only actions, only the overflowing region scrolls (set `overflow: hidden` on the root and scroll the pane).
 - Use native dialogs (`@tauri-apps/plugin-dialog`), not `window.alert`/`confirm` or a web modal, for open, save and message boxes.
 - No marketing layout: no hero, no centred max-width column, no footer. The window is the app shell.
-- Default cursor on buttons (Tailwind's preflight already does this; do not add `cursor-pointer` to buttons).
+- Buttons get `cursor: default`, not the pointing hand. Tailwind v4's preflight already does this; v3's preflight sets `cursor: pointer` on buttons, so check the project's Tailwind version and add `cursor-default` (or a base rule) on v3.
 - Text that is UI chrome (labels, toolbar, menus) should not be selectable; content should be.
 
 ## Nuxt setup
@@ -52,8 +52,9 @@ Build the app menu in Rust in `.setup` (or from JS with `Menu` from `@tauri-apps
 
 ```rust
 use tauri::menu::{MenuBuilder, MenuItem, SubmenuBuilder};
+use tauri::Emitter; // for app.emit
 
-let save = MenuItem::with_id(app, "save", "Save", true, Some("Ctrl+S"))?;
+let save = MenuItem::with_id(app, "save", "Save", true, Some("CmdOrCtrl+S"))?;
 let file = SubmenuBuilder::new(app, "File").item(&save).separator().quit().build()?;
 let edit = SubmenuBuilder::new(app, "Edit").undo().redo().separator().cut().copy().paste().build()?;
 let menu = MenuBuilder::new(app).items(&[&file, &edit]).build()?;
@@ -64,7 +65,7 @@ app.on_menu_event(|app, event| match event.id().0.as_str() {
 });
 ```
 
-- The accelerator is the last argument of `MenuItem::with_id` (`Option<&str>`). The menu guide's examples use `"Ctrl+Z"`; for a modifier that is Cmd on macOS and Ctrl elsewhere, check the Tauri docs for the accelerator syntax (the global-shortcut plugin's examples use `"CommandOrControl+Shift+C"`).
+- The accelerator is the last argument of `MenuItem::with_id` (`Option<&str>`). Use `CmdOrCtrl` (also accepted: `CommandOrControl`, `CommandOrCtrl`, `CmdOrControl`) for the modifier that is Cmd on macOS and Ctrl elsewhere; plain `Ctrl` stays Ctrl on macOS too. Source: the accelerator parser in Tauri's menu crate `muda` (`src/accelerator/mod.rs`); the Tauri menu guide itself only shows `"Ctrl+Z"`.
 - Predefined items (`copy`, `paste`, `undo`, `quit`, ...) come from `SubmenuBuilder` methods or `PredefinedMenuItem`; use them so the OS handles text editing.
 - On macOS, top-level entries must be submenus and the first submenu is the application menu.
 - In-window shortcuts that are not menu items: a keydown handler in the webview. `@tauri-apps/plugin-global-shortcut` registers system-wide shortcuts; use it only for a deliberate global hotkey.
@@ -111,8 +112,9 @@ app.on_menu_event(|app, event| match event.id().0.as_str() {
 On this headless host there is no window to open. Prove the UI renders in the dev server, then that the Rust side compiles:
 
 ```bash
-npm run dev -- --port 3000 &          # the Nuxt/Vite dev server Tauri would load
+npm run dev -- --port 3000 & DEV_PID=$!   # the Nuxt/Vite dev server Tauri would load
 curl -s http://localhost:3000/ | grep -c __nuxt   # then load it in the Playwright browser
+kill $DEV_PID                              # stop it when done; check nothing still holds the port (ss -ltnp | grep 3000)
 ```
 
 - `ssr: false` means curl sees only the shell; load the page in a browser (Playwright) to see your markup, use the keyboard path, and read the console. `invoke` has no backend outside Tauri, so mock the composables that wrap it for this check (or guard them; check the Tauri docs for the current way to detect the Tauri runtime) and say which.
