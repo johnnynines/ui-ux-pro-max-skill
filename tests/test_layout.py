@@ -7,7 +7,7 @@ REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / ".claude" / "skills"
 AGENTS = REPO / "agents"
 
-EXPECTED_SKILLS: set[str] = {"ui-ux-pro-max", "gpui-kit", "gpui-kit-design-guides"}
+EXPECTED_SKILLS: set[str] = {"ui-ux-pro-max", "gpui-kit", "gpui-kit-design-guides", "ui-behavior"}
 EXPECTED_AGENTS: set[str] = set()
 
 
@@ -74,3 +74,16 @@ def test_no_ui_sdk_dependency():
         if b"@ui-" + b"sdk/" in (REPO / f).read_bytes():
             hits.append(f)
     assert not hits, hits
+
+
+UI_BEHAVIOR_PATTERNS = ["focus", "lists", "selection", "popups", "trees", "drag-and-drop",
+                        "direct-manipulation", "motion", "preferences", "grids"]
+
+
+def test_ui_behavior_references():
+    refs = SKILLS / "ui-behavior" / "references"
+    assert (refs / "testing.md").is_file()
+    for name in UI_BEHAVIOR_PATTERNS:
+        text = (refs / f"{name}.md").read_text(encoding="utf-8")
+        for heading in ("## Keyboard", "## Focus", "## ARIA", "## Test"):
+            assert re.search(rf"^{heading}\b", text, re.M), f"{name}.md lacks {heading}"
