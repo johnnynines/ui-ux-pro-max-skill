@@ -90,6 +90,6 @@ def total(prices: list[float]) -> float:
 
 1. List what you'll change, by file, before touching anything.
 2. Make the changes.
-3. Run the project's own lint, format, typecheck and tests for what you touched (for example `npm run lint`, `npx nuxt typecheck`, `cargo clippy && cargo test`, `ruff check && pytest`). Check exit codes.
+3. Run the project's own lint, format, typecheck and tests for what you touched, as far as your shell allows (examples: `npm run lint`, `npx nuxt typecheck`, `cargo clippy && cargo test`, `ruff check && pytest`). Check exit codes.
 4. Delete each comment left in the diff and reread the code. If it still reads right, leave it deleted.
 5. Read the diff once more. Revert any change that doesn't make the code easier to read.

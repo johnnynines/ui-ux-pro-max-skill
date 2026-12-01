@@ -92,5 +92,6 @@ def test_ui_behavior_references():
 
 def test_web_ui_rules():
     text = (SKILLS / "web-ui" / "SKILL.md").read_text(encoding="utf-8")
-    for needle in ("follow", "second component library", "nuxt-dev", "render gate"):
+    for needle in ("second component library", "docker exec", "nuxt-dev", "render gate",
+                   "relative to this skill's base directory"):
         assert needle in text, needle

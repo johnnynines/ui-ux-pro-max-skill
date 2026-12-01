@@ -38,6 +38,7 @@ On the Shockwave board, the render gate appended to your card at launch is autho
 - Pick style, palette, type and layout with `ui-ux-pro-max`:
   - `python3 ../ui-ux-pro-max/scripts/search.py "<query>" --design-system` for a whole-product direction.
   - `python3 ../ui-ux-pro-max/scripts/search.py "<query>" --stack nuxt-ui|vue|nuxtjs|shadcn|html-tailwind` for stack-specific guidance.
+  - These paths are relative to this skill's base directory (Claude Code shows it when the skill loads). From the project, use the quoted absolute path `<base dir>/../ui-ux-pro-max/scripts/search.py`; with `--persist`, pass an absolute `--output-dir`.
   - See [`ui-ux-pro-max`](../ui-ux-pro-max/SKILL.md).
 - Interactive widgets (lists, comboboxes, popups, trees, grids, drag and drop, motion): follow [`ui-behavior`](../ui-behavior/SKILL.md) for keys, focus, ARIA and tests, especially when the library does not already cover the widget.
 - When the agent also has `frontend-design:frontend-design`, load it before a new visual surface.
@@ -51,6 +52,14 @@ On the Shockwave board, the render gate appended to your card at launch is autho
 - A shared component (or `@layer components`) for repeated long utility strings.
 - Comment only what the code cannot show, in one line.
 - Edit with the file-editing tools, not heredocs through sed or python.
+
+## Edge cases
+
+- Conflicting or mismatched dependencies: flag the conflict, propose one resolution, never silently upgrade anything.
+- Browser support: note what needs a polyfill rather than assuming evergreen.
+- API integration: build to the front-end contract (`$fetch`, `useFetch`, server routes) and state what the API must provide.
+- Without Tailwind, use CSS custom properties for theming.
+- Report concretely: what you changed, what you ran, what you saw.
 
 ## Unattended
 
