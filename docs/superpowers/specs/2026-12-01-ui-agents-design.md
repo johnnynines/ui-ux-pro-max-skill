@@ -1,6 +1,6 @@
 # UI agents: web and desktop — design
 
-Date: 2026-12-01 · Status: draft for Johnny's review
+Date: 2026-12-01 · Status: for Johnny's approval (builder check done)
 
 ## Intent
 
@@ -56,17 +56,29 @@ everything-for-everyone catalogue.
 - **Desktop stacks:** Tauri (Rust backend, Vue/Nuxt webview UI — same web
   stack as above), GPUI Kit (`gpui-kit` crate, native Rust GPU UI), and a
   Python UI toolkit when Python is not behind Tauri. **Python toolkit: PySide6
-  (Qt)** — Claude's call: mature, native widgets, cross-platform, LGPL, and
-  this fork already has `pyside6-qss` stack data. Johnny may override.
+  (Qt)** — confirmed by Johnny 2026-12-01: mature, native widgets, cross-platform, LGPL, and
+  this fork already has `pyside6-qss` stack data.
 - **Orchestrator contract:** `shockwave-orchestrator/src/roles.ts:295` runs the
   `frontend` role as agent `frontend-web-engineer`, model sonnet, effort high,
   `permissionMode: auto`, with npm/npx/docker exec/docker run/curl allowed for
-  the render gate. The new web agent must fit those tools.
+  the render gate. **Johnny approved changing the role** (2026-12-01): add
+  `Bash(python3 *)` so the `ui-ux-pro-max` search runs unattended (a command
+  off the list blocks a herdr run). The board-specific render gate
+  (`RENDER_GATE`, `roles.ts:130`) stays in `roles.ts`, per
+  `~/.claude/agents/README.md`; the `web-ui` skill carries only the general
+  rule (load the page, match own markup, read the log) and defers to the gate
+  appended at launch. Playwright MCP is not added to the role for now (Claude's
+  call; curl covers the gate). This is a reviewed change in the orchestrator
+  repo, on a branch.
 - **Host:** Debian, headless server (Shockwave). Web pages can be verified by
   loading them (curl, Playwright MCP). Desktop visual checks are limited: Tauri
   UIs can be checked through their Vite dev server in a browser; GPUI Kit
   through its headless UI integration tests (and optionally its wasm build).
-  Native window rendering itself cannot be eyeballed on this host.
+  Native window rendering itself cannot be eyeballed on this host. **First
+  build step (Claude's call):** check that a GPUI Kit example and its headless
+  tests build and run here (Vulkan/GPU may be missing); if not, the desktop
+  skill says so and verification for GPUI falls back to `cargo check` + tests
+  that do run.
 - **Licences:** Vercel `ui` is Apache-2.0; GPUI Kit is Apache-2.0. Extracted or
   copied material carries an attribution note with the source commit.
 - **Sources read:** Vercel `ui` @ `b5468c6` (2026-12-01); GPUI Kit `main`
@@ -191,9 +203,20 @@ in `~/.claude/agent-memory/<agent>/`. Model `sonnet` in the frontmatter
 
 ### Cut-over from `frontend-web-engineer`
 
-1. Ship and test `web-ui-engineer` interactively on one small nuxt-app or
-   dreamthengo UI change.
-2. Change `roles.ts` `frontend.agent` to `web-ui-engineer`; restart the
+1. **Trial:** run `web-ui-engineer` interactively on board card **#56
+   "Repository select"** (nuxt-app, currently an empty `pm` card). Scope
+   (Claude's call, picked by Johnny's instruction): in `pages/work/index.vue`,
+   replace the free-text "Repository (absolute host path)" input with a select
+   of known repos, defaulting to nuxt-app, with a way to enter another path.
+   Where the list comes from (existing cards' repos, or the orchestrator's
+   admitted repos) is for the agent to propose. Fill in the card's description
+   and criteria before the run. **Passes when:** the page loads from the
+   task's own worktree with the agent's markup and a clean server log; the
+   select is keyboard-usable and labelled; `ui-unslop` ran; the agent asked no
+   questions; Johnny reviews the result and agrees. It lands through a normal
+   PR in nuxt-app.
+2. Change `roles.ts` `frontend.agent` to `web-ui-engineer` and add
+   `Bash(python3 *)`; restart the
    orchestrator service (needs Johnny's approval, as for any restart).
 3. Move `frontend-web-engineer.md` to `~/.claude/agents/archive/` (outside the
    agent search path) and its memory to
