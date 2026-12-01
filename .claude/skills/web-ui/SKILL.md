@@ -36,8 +36,8 @@ On the Shockwave board, the render gate appended to your card at launch is autho
 ## Design and behavior
 
 - Pick style, palette, type and layout with `ui-ux-pro-max`:
-  - `python3 ~/.claude/skills/ui-ux-pro-max/scripts/search.py "<query>" --design-system` for a whole-product direction.
-  - `python3 ~/.claude/skills/ui-ux-pro-max/scripts/search.py "<query>" --stack nuxt-ui|vue|nuxtjs|shadcn|html-tailwind` for stack-specific guidance.
+  - `python3 ../ui-ux-pro-max/scripts/search.py "<query>" --design-system` for a whole-product direction.
+  - `python3 ../ui-ux-pro-max/scripts/search.py "<query>" --stack nuxt-ui|vue|nuxtjs|shadcn|html-tailwind` for stack-specific guidance.
   - See [`ui-ux-pro-max`](../ui-ux-pro-max/SKILL.md).
 - Interactive widgets (lists, comboboxes, popups, trees, grids, drag and drop, motion): follow [`ui-behavior`](../ui-behavior/SKILL.md) for keys, focus, ARIA and tests, especially when the library does not already cover the widget.
 - When the agent also has `frontend-design:frontend-design`, load it before a new visual surface.
