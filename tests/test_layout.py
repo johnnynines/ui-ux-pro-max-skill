@@ -9,7 +9,7 @@ AGENTS = REPO / "agents"
 
 EXPECTED_SKILLS: set[str] = {"ui-ux-pro-max", "gpui-kit", "gpui-kit-design-guides", "ui-behavior",
                          "ui-unslop", "web-ui", "desktop-ui"}
-EXPECTED_AGENTS: set[str] = set()
+EXPECTED_AGENTS: set[str] = {"web-ui-engineer", "desktop-ui-engineer"}
 
 
 def frontmatter(path: Path) -> dict[str, str]:
@@ -104,3 +104,10 @@ def test_desktop_ui_sections():
         m = re.search(r"^## Verify\b(.*?)(?=^## |\Z)", text, re.M | re.S)
         assert m, f"{name}.md lacks ## Verify"
         assert re.search(r"^```", m.group(1), re.M), f"{name}.md Verify has no fenced command"
+
+
+def test_web_agent_commands():
+    text = (AGENTS / "web-ui-engineer.md").read_text(encoding="utf-8")
+    assert "python3" in text
+    for banned in ("cargo", "pip install"):
+        assert banned not in text, banned

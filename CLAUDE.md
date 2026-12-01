@@ -12,7 +12,7 @@ A personal fork of ui-ux-pro-max-skill that hosts skills and agents for a web UI
 - `.claude/skills/<name>/` other skills; `agents/` agent definitions.
 - `scripts/` repo-level tools: `validate-csv.py`, `evaluate-relevance.py`, `relevance_metrics.py`.
 - `tests/test_layout.py` pins the expected skills and agents (`EXPECTED_SKILLS`, `EXPECTED_AGENTS`); update it when adding either.
-- `install.sh` installs the skills and agents (added in a later task).
+- `install.sh` symlinks the skills and agents into `~/.claude` (see `docs/INSTALL.md`); `tests/test_install.sh` tests it.
 - Attribution to upstream: `ATTRIBUTION.md`.
 
 ## Search
@@ -32,6 +32,7 @@ Python 3, stdlib only for the skill itself; pytest for tests.
 ```bash
 (cd .claude/skills/ui-ux-pro-max/scripts && pytest -q tests)
 pytest -q tests
+bash tests/test_install.sh
 python3 scripts/validate-csv.py
 python3 scripts/evaluate-relevance.py
 ```

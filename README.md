@@ -16,7 +16,7 @@ docs/                           notes, specs, plans
 
 ## Install
 
-`install.sh` (added in a later task) installs the skills and agents. Until then, point Claude Code at this repo as a plugin, or copy `.claude/skills/*` into `~/.claude/skills/`.
+`./install.sh` symlinks each skill into `~/.claude/skills/` and each agent into `~/.claude/agents/`. Details in [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Search the design database
 
